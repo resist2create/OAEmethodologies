@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Alkalinity Enhancement — eight methods explained</title>
+<style>
+  :root{
+    --paper:#F6F8F7; --surface:#FFFFFF; --ink:#15302C; --muted:#5C6E68;
+    --faint:#8A9A94; --line:#DDE5E2; --line2:#C9D4D0; --sea:#0E7C66;
+    --shadow:0 1px 2px rgba(20,48,44,.04);
+    --r:10px; --r-lg:16px;
+    --fam:#0E7C66; --fam-bg:#E4F1ED; --fam-tx:#0C5A4A;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0E1513; --surface:#16201D; --ink:#E8EEEB; --muted:#9AA8A2;
+      --faint:#74827C; --line:#27332F; --line2:#33423D; --sea:#52C6A4;
+      --shadow:none;
+      --fam:#52C6A4; --fam-bg:#123129; --fam-tx:#9FE1CB;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(18px,4vw,32px) 64px;}
+  .eyebrow{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--sea); font-weight:600; margin:0 0 14px;}
+  h1{font-size:clamp(28px,5vw,42px); line-height:1.12; letter-spacing:-.02em; font-weight:650; margin:0 0 18px;}
+  h1 .hl{color:var(--sea);}
+  .lede{font-size:clamp(16px,2.3vw,19px); color:var(--muted); max-width:62ch; margin:0 0 8px;}
+  .thesis{
+    margin:28px 0 0; padding:18px 20px; background:var(--fam-bg,var(--surface));
+    border-radius:var(--r-lg); border:1px solid var(--line);
+    background:linear-gradient(0deg,var(--surface),var(--surface));
+  }
+  .thesis p{margin:0; font-size:16px; color:var(--ink);}
+  .thesis strong{color:var(--sea); font-weight:600;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px 18px; margin:40px 0 20px; font-size:13px; color:var(--muted);}
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .legend i{width:10px; height:10px; border-radius:50%; display:inline-block;}
+
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 12px; margin:0 -2px 8px; scrollbar-width:thin;}
+  .chip{
+    flex:0 0 auto; cursor:pointer; border:1px solid var(--line2); background:var(--surface);
+    border-radius:var(--r); padding:9px 13px; font-size:13px; color:var(--muted);
+    display:flex; align-items:center; gap:8px; font-family:inherit; transition:border-color .15s,color .15s,background .15s;
+  }
+  .chip:hover{background:var(--paper);}
+  .chip .cdot{width:9px; height:9px; border-radius:50%; flex:none;}
+  .chip.active{border-color:var(--ca); border-width:2px; color:var(--ink); padding:8px 12px; background:var(--surface);}
+  .chip:focus-visible{outline:2px solid var(--sea); outline-offset:2px;}
+
+  .panel{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-lg);
+    box-shadow:var(--shadow); overflow:hidden; margin-top:14px;
+  }
+  .panel-rail{height:5px; background:var(--ca);}
+  .panel-body{padding:clamp(20px,3.5vw,30px);}
+  .m-num{font-size:13px; font-weight:600; letter-spacing:.06em; color:var(--ca);}
+  .m-name{font-size:clamp(20px,3vw,25px); line-height:1.2; letter-spacing:-.01em; font-weight:600; margin:4px 0 12px;}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px;}
+  .pill{font-size:12px; padding:4px 11px; border-radius:var(--r); background:var(--cabg); color:var(--catx); font-weight:500;}
+  .pill.mat{background:var(--paper); color:var(--muted); border:1px solid var(--line);}
+  .essence{font-size:17px; color:var(--ink); margin:0 0 22px; max-width:60ch;}
+  .lead-method{font-size:16px; color:var(--ink); margin:0 0 16px; max-width:64ch; line-height:1.68;}
+  .eyebrow-min{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ca,var(--sea)); font-weight:600; margin:24px 0 7px;}
+  .detail{font-size:15px; color:var(--muted); margin:0 0 22px; max-width:64ch; line-height:1.72;}
+  .challenges{list-style:none; margin:0 0 6px; padding:0;}
+  .challenges li{position:relative; padding:0 0 0 19px; margin:0 0 9px; font-size:14px; color:var(--muted); line-height:1.62; max-width:64ch;}
+  .challenges li::before{content:""; position:absolute; left:0; top:7px; width:7px; height:7px; border-radius:2px; background:var(--ca); opacity:.8;}
+  .challenges li strong{color:var(--ink); font-weight:600;}
+  .ex-box{display:flex; gap:11px; align-items:baseline; background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--ca); border-radius:var(--r); padding:11px 14px; margin:0 0 20px; font-size:14px; color:var(--ink); line-height:1.6;}
+  .ex-tag{font-size:10px; letter-spacing:.09em; text-transform:uppercase; font-weight:600; color:var(--ca); flex:none; padding-top:2px;}
+
+  .steps{display:flex; align-items:stretch; gap:10px; margin:0 0 24px;}
+  .step{
+    flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:var(--r);
+    padding:14px 14px 15px; background:var(--paper);
+  }
+  .s-badge{width:24px; height:24px; border-radius:50%; background:var(--ca); color:#fff; font-size:12px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; margin:0 0 10px;}
+  .s-title{font-size:13.5px; font-weight:600; margin:0 0 4px; line-height:1.3;}
+  .s-desc{font-size:12.5px; color:var(--muted); margin:0; line-height:1.45;}
+  .s-arrow{display:flex; align-items:center; color:var(--faint); flex:0 0 auto; font-size:20px; line-height:1;}
+
+  .sci{background:var(--fam-soft,var(--paper)); border:1px solid var(--line); border-radius:var(--r); padding:15px 17px; margin:0 0 18px;}
+  .sci-label{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ca); margin:0 0 7px; display:flex; align-items:center; gap:7px;}
+  .sci-label::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--ca);}
+  .sci-text{font-size:15px; color:var(--ink); margin:0; line-height:1.65;}
+
+  .foot-row{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+  .example{font-size:12.5px; color:var(--muted);}
+  .nav{display:flex; gap:8px;}
+  .nav button{cursor:pointer; border:1px solid var(--line2); background:var(--surface); border-radius:var(--r);
+    padding:8px 13px; font-size:13px; color:var(--ink); font-family:inherit; display:inline-flex; align-items:center; gap:5px;}
+  .nav button:hover{background:var(--paper);}
+  .nav button:focus-visible{outline:2px solid var(--sea); outline-offset:2px;}
+
+  .toolbar{display:flex; justify-content:flex-end; margin:16px 0 0;}
+  .ghost{cursor:pointer; background:none; border:none; color:var(--sea); font-family:inherit; font-size:13.5px; font-weight:500; padding:6px 4px;}
+  .ghost:hover{text-decoration:underline;}
+  .ghost:focus-visible{outline:2px solid var(--sea); outline-offset:2px;}
+
+  .footer{margin-top:48px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint); line-height:1.6;}
+  .footer p{margin:0 0 6px;}
+
+  #allView{display:none;}
+  #allView .panel{margin-bottom:18px;}
+
+  @media (max-width:600px){
+    .steps{flex-direction:column;}
+    .s-arrow{transform:rotate(90deg); justify-content:center; padding:2px 0;}
+    .step{flex:1 1 auto;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .panel-body{animation:fade .28s ease;}
+    @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  }
+  .illo-fig{margin:0 0 22px; border:1px solid var(--line); border-radius:var(--r); background:var(--paper); padding:14px 16px;}
+  .illo-fig svg{width:100%; height:auto; display:block; color:var(--ink);}
+  .il-water{fill:#D9ECF4}.il-sea{fill:#CFE6F1}.il-stone{fill:#CDBA94}.il-mud{fill:#6F5B44}
+  .il-fill{fill:#EEF1EF}.il-spec{fill:#6E7B75}.il-bub{fill:#EAF3F7}.il-grn{fill:#7CAE57}.il-acid{fill:#D98C4A}
+  .il-struct{stroke:currentColor; stroke-opacity:.42; fill:none; stroke-width:1}
+  .il-faint{stroke:currentColor; stroke-opacity:.18; fill:none; stroke-width:1}
+  .il-lbl{fill:currentColor; font-size:11px; font-family:inherit}
+  .il-lbl2{fill:currentColor; fill-opacity:.62; font-size:10px; font-family:inherit}
+  @media (prefers-color-scheme:dark){
+    .il-water{fill:#15323d}.il-sea{fill:#143039}.il-stone{fill:#6b5f48}.il-mud{fill:#4a3d2e}
+    .il-fill{fill:#1b2522}.il-spec{fill:#9aa8a2}.il-bub{fill:#26424a}.il-acid{fill:#C77E3F}
+  }
+  @media print{
+    body{background:#fff; color:#000;}
+    .chips,.nav,.toolbar,.lede,.thesis{display:none !important;}
+    #singleView{display:none !important;}
+    #allView{display:block !important;}
+    .panel{break-inside:avoid; box-shadow:none; border:1px solid #bbb;}
+    .panel-body{animation:none;}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
+<main class="wrap">
+  <p class="eyebrow">Ocean carbon removal · a plain-English guide</p>
+  <h1>Eight ways to make the ocean drink more <span class="hl">CO₂</span></h1>
+  <p class="lede">Ocean Alkalinity Enhancement (OAE) is a family of methods for pulling carbon dioxide out of the air and locking it in the sea. They look different, but they all do one thing.</p>
+
+  <div class="thesis">
+    <p>Think of it as <strong>antacid for the ocean</strong>. Make seawater slightly more alkaline and it absorbs extra CO₂ from the air, storing it as harmless bicarbonate for thousands of years. Each method below is just a different way to add that alkalinity — or, in the last case, to pull the CO₂ back out.</p>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <div id="singleView">
+    <div class="chips" id="chips" role="tablist" aria-label="Choose a method"></div>
+    <div class="panel" id="panel"></div>
+    <div class="toolbar"><button class="ghost" id="toggleAll">View all eight on one page →</button></div>
+  </div>
+
+  <div id="allView" aria-label="All methods"></div>
+  <div class="toolbar" id="toolbarBack" style="display:none"><button class="ghost" id="toggleBack">← Back to step-through view</button></div>
+
+  <div class="footer">
+    <p>Simplified for a general audience — every method has more nuance underneath (toxic-metal limits on silicate, durability questions for the microbial route, the kiln-CO₂ trap in lime production, and more).</p>
+    <p>Tip: use your browser's Print → Save as PDF to share a static copy. Companion to the OAE methodologies brief · June 2026.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var FAM = {
+    carbonate:{label:"Carbonate",      c:"#3784D6", bg:"#E4EFFB", tx:"#0C447C", dbg:"#0C3A66", dtx:"#B5D4F4"},
+    silicate: {label:"Silicate",       c:"#5E9322", bg:"#EAF3DE", tx:"#2F5210", dbg:"#274C0E", dtx:"#C0DD97"},
+    oxide:    {label:"Alkaline mineral",c:"#D2562E", bg:"#FAEAE3", tx:"#6E2912", dbg:"#5C2410", dtx:"#F5C4B3"},
+    biogenic: {label:"Biogenic",       c:"#B5731A", bg:"#F8EDD8", tx:"#5E3506", dbg:"#4F2D06", dtx:"#FAC775"},
+    electro:  {label:"Electrochemical",c:"#7A72D6", bg:"#ECEBFB", tx:"#3A3286", dbg:"#322B70", dtx:"#CECBF6"},
+    removal:  {label:"CO₂ removal",    c:"#6B6A64", bg:"#EFEDE6", tx:"#2C2C2A", dbg:"#33332F", dtx:"#D3D1C7"}
+  };
+  var DARK = matchMedia("(prefers-color-scheme:dark)").matches;
+
+  var M = [
+    {fam:"carbonate", name:"Carbonate + fed CO₂ (sealed reactor)", maturity:"Pilot stage",
+     essence:"Dissolve limestone fast inside a sealed tank, using CO₂ you feed in.",
+     challenges:["<strong>Sourcing the CO₂:</strong> you need a concentrated supply, so you either have to sit right next to an emitter like a power station, or transport CO₂ in — adding cost, logistics, and emissions from the haulage itself.","<strong>Capital and energy:</strong> pressurised vessels, pumps and enzymes are expensive to build, run and maintain.","<strong>Capped scale:</strong> you only earn credit for the CO₂ you feed in, so output is limited by your CO₂ supply — and if that CO₂ is fossil-derived, the climate benefit shrinks."],
+     method:"At heart the method mixes three things — seawater, crushed limestone (calcium carbonate) and extra CO₂ — and lets the CO₂ dissolve the limestone into ocean-friendly alkalinity. The whole challenge is speed: left to itself, limestone dissolves over geological timescales, far too slow to be useful, so all the engineering goes into forcing that reaction to happen in minutes rather than millennia.",
+     example:"Planeteers run this inside a shipping container in Hamburg at up to about 2 bar of pressure; pHathom in Canada run a version that uses an enzyme instead of pressure.",
+     detail:"The reaction is carried out in a sealed, pressurised vessel. Sealing it traps the CO₂ so it can't escape back to the air, and raising the pressure forces far more CO₂ into the water, making a stronger acid that eats the limestone much faster. Others speed up the same step chemically rather than physically: pHathom adds carbonic anhydrase — the same enzyme your own blood uses to handle CO₂ — which accelerates the slow CO₂-into-acid step without high pressure. Grinding the limestone finer (more surface area), stirring and added warmth all push the rate up further.",
+     steps:[["Crush limestone","Grind calcium-carbonate rock to powder."],
+            ["Seal it with CO₂","Pump captured CO₂ into the vessel."],
+            ["Acid eats the rock","CO₂ + water makes acid that dissolves it."],
+            ["Alkaline water to sea","Bicarbonate returned; carbon locked away."]],
+     sci:"Limestone won't dissolve on its own — it needs acid, and dissolved CO₂ is that acid. Sealing the tank stops the CO₂ escaping, so it works in minutes instead of millennia. Pressure or an enzyme can speed it up further.",
+     ex:"Real examples: Planeteers (Germany), pHathom (Canada)",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Sealed tank where fed CO2 dissolves limestone under pressure, producing alkaline water.">
+<rect class="il-fill" x="138" y="34" width="104" height="116" rx="13"/><rect class="il-struct" x="138" y="34" width="104" height="116" rx="13"/>
+<line class="il-struct" x1="146" y1="47" x2="234" y2="47"/>
+<circle cx="156" cy="40" r="1.7" fill="currentColor" fill-opacity=".4"/><circle cx="190" cy="40" r="1.7" fill="currentColor" fill-opacity=".4"/><circle cx="224" cy="40" r="1.7" fill="currentColor" fill-opacity=".4"/>
+<rect class="il-water" x="141" y="92" width="98" height="56" rx="3"/>
+<polygon class="il-stone" points="141,148 159,133 180,139 200,130 222,140 239,134 239,148"/>
+<circle class="il-bub" cx="172" cy="120" r="4"/><circle class="il-bub" cx="198" cy="108" r="5"/><circle class="il-bub" cx="216" cy="124" r="3.5"/>
+<circle class="il-struct" cx="223" cy="63" r="8.5"/><line x1="223" y1="63" x2="228" y2="57" stroke="currentColor" stroke-opacity=".5" stroke-width="1.2"/>
+<line x1="64" y1="104" x2="136" y2="104" stroke="var(--ca)" stroke-width="1.7" marker-end="url(#ar)"/>
+<circle cx="84" cy="104" r="2" fill="var(--ca)"/><circle cx="104" cy="104" r="2" fill="var(--ca)"/><circle cx="122" cy="104" r="2" fill="var(--ca)"/>
+<text class="il-lbl" x="60" y="94" text-anchor="middle" fill="var(--ca)">CO₂</text>
+<line x1="242" y1="74" x2="330" y2="74" class="il-struct" marker-end="url(#ar)"/>
+<text class="il-lbl2" x="330" y="66" text-anchor="end">alkaline water</text>
+<text class="il-lbl2" x="190" y="170" text-anchor="middle">sealed, pressurised tank · limestone + fed CO₂</text>
+</svg>`},
+
+    {fam:"carbonate", name:"Carbonate + wastewater CO₂", maturity:"Operating — verified credits",
+     essence:"Drop limestone into a sewage tank and let the microbes do the work.",
+     challenges:["<strong>Tied to host sites:</strong> it only works at wastewater plants or similar CO₂-rich tanks, so total capacity depends on how many suitable facilities exist and are willing to host it.","<strong>Working inside a live process:</strong> you have to dose and monitor within someone else's running treatment plant without disrupting it or breaching its discharge permits.","<strong>Modest scale per site:</strong> each tank only handles so much, so it grows by adding many small installations rather than one large plant."],
+     method:"This is the same chemistry as method 1 — limestone dissolved by CO₂ — but instead of buying and pumping in CO₂, you put the limestone where CO₂ is already being produced for free: inside a wastewater treatment tank. The usual challenge of where to get a steady acid supply is solved by biology, which makes it the cheapest and most commercially proven of all the routes.",
+     example:"CREW Carbon in Connecticut earned the first verified carbon credits ever issued for this approach.",
+     detail:"Crushed limestone is dosed straight into an existing treatment tank. The microbes that clean sewage constantly breathe out CO₂ as they digest organic waste, and because the tank is closed and dark, that CO₂ stays dissolved and steadily eats away at the limestone — there's no reactor to build and no CO₂ to source. The dissolved limestone also acts as a treatment chemical, buffering the water's pH, so the plant often saves money on the alkali it would otherwise have to buy. That saving, rather than the carbon credit alone, is what makes the economics stack up.",
+     steps:[["Use a sewage tank","A treatment tank full of busy microbes."],
+            ["Add crushed limestone","Dose powdered limestone straight in."],
+            ["Microbes make acid","They eat waste, release CO₂, dissolve rock."],
+            ["Cleaner water out","Carbon locked; plant saves on chemicals."]],
+     sci:"A sewage plant is a free, endless acid factory — microbes eating waste pump out CO₂ all day, and the dark tank stops it escaping. It's cheap, and the plant actually saves money on chemicals, which is why this is the most commercially proven route.",
+     ex:"Real example: CREW Carbon (USA)",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Sewage tank where microbes release CO2 bubbles that dissolve a limestone bed.">
+<text class="il-lbl2" x="150" y="14" text-anchor="middle">wastewater in</text>
+<text class="il-lbl" x="244" y="14" text-anchor="middle" fill="var(--ca)">alkaline out</text>
+<rect class="il-fill" x="118" y="30" width="150" height="120" rx="13"/><rect class="il-struct" x="118" y="30" width="150" height="120" rx="13"/>
+<rect class="il-water" x="121" y="74" width="144" height="74" rx="3"/>
+<polygon class="il-stone" points="121,148 142,131 165,138 186,128 210,139 235,130 258,138 265,142 265,148"/>
+<circle class="il-grn" cx="150" cy="100" r="3"/><circle class="il-grn" cx="205" cy="116" r="3"/><circle class="il-grn" cx="232" cy="98" r="3"/><circle class="il-grn" cx="178" cy="128" r="3"/>
+<circle class="il-bub" cx="158" cy="118" r="4"/><circle class="il-bub" cx="190" cy="100" r="5"/><circle class="il-bub" cx="218" cy="124" r="3.5"/><circle class="il-bub" cx="240" cy="112" r="4"/><circle class="il-bub" cx="172" cy="92" r="3"/>
+<line x1="150" y1="18" x2="150" y2="30" class="il-struct" marker-end="url(#ar)"/>
+<line x1="244" y1="30" x2="244" y2="18" stroke="var(--ca)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="il-lbl2" x="193" y="170" text-anchor="middle">microbes' CO₂ turns water acidic → dissolves limestone</text>
+</svg>`},
+
+    {fam:"carbonate", name:"Carbonate + ambient water CO₂", maturity:"Operating",
+     essence:"Dose limestone into water that's already full of CO₂.",
+     challenges:["<strong>Finding the right water:</strong> you need rivers or seawater that are already acidic and CO₂-rich enough, which restricts where it can run.","<strong>Conditions you can't control:</strong> flow, chemistry and temperature shift with weather and season, so dosing and verification have to adapt constantly.","<strong>Permitting and ecology:</strong> adding minerals to natural rivers raises regulatory and environmental-impact questions, even with the long liming precedent."],
+     method:"Again the chemistry is limestone dissolved by CO₂, but here you neither supply nor generate the CO₂ — you find water that already carries a lot of it and let that natural CO₂ do the dissolving. The challenge becomes locating and dosing into water acidic enough to dissolve limestone at a useful rate, then proving how much carbon you locked away.",
+     example:"CarbonRun doses acidified rivers for a reported cost under $100 per tonne; Vycarb runs a sensor-controlled reactor in Brooklyn.",
+     detail:"Crushed limestone or lime is metered into a flow of naturally CO₂-rich water — typically acidified rivers, which carry CO₂ leached down from soils, or certain CO₂-loaded stretches of seawater. Sensors continuously read the water chemistry and adjust the dose so the water is neutralised but never over-treated. The approach leans on long precedent: Scandinavian countries have limed acidified rivers and lakes since the 1970s and 1980s to reverse acid rain, which gives decades of real-world data on doing this safely.",
+     steps:[["Find CO₂-rich water","Acidic rivers or CO₂-loaded seawater."],
+            ["Dose limestone","Sensors meter out a safe amount."],
+            ["Water's acid dissolves it","No CO₂ fed — the water supplies it."],
+            ["Alkaline water flows on","Pulls and locks CO₂ over time."]],
+     sci:"Some natural water is already acidic and loaded with CO₂ (rivers carry it down from soil). That built-in acid dissolves the limestone for free — no need to supply any CO₂ yourself. Sensors keep the dose within safe limits.",
+     ex:"Real examples: Vycarb, CarbonRun (under $100/tonne)",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Limestone dosed into a river already rich in CO2, dissolving as the water flows past.">
+<path class="il-water" d="M16 96 Q60 90 104 96 T192 96 T280 96 T364 96 L364 146 L16 146 Z"/>
+<path class="il-faint" d="M16 96 Q60 90 104 96 T192 96 T280 96 T364 96"/>
+<circle class="il-spec" cx="40" cy="122" r="2.6"/><circle class="il-spec" cx="64" cy="134" r="2.6"/><circle class="il-spec" cx="58" cy="112" r="2.6"/><circle class="il-spec" cx="90" cy="126" r="2.6"/><circle class="il-spec" cx="112" cy="118" r="2.6"/>
+<circle class="il-spec" cx="300" cy="128" r="2.2" fill-opacity=".5"/>
+<polygon class="il-fill" points="150,44 214,44 204,74 160,74"/><polygon class="il-struct" points="150,44 214,44 204,74 160,74"/>
+<text class="il-lbl2" x="182" y="40" text-anchor="middle">limestone</text>
+<circle cx="176" cy="84" r="2.2" fill="var(--ca)"/><circle cx="184" cy="92" r="2.2" fill="var(--ca)"/><circle cx="180" cy="100" r="2.2" fill="var(--ca)"/>
+<rect class="il-struct" x="248" y="60" width="16" height="13" rx="2"/><line class="il-struct" x1="256" y1="73" x2="256" y2="92"/><circle cx="256" cy="66" r="2" fill="var(--ca)"/>
+<text class="il-lbl2" x="256" y="54" text-anchor="middle">sensor</text>
+<line x1="300" y1="120" x2="340" y2="120" class="il-faint" marker-end="url(#ar)"/>
+<text class="il-lbl2" x="190" y="170" text-anchor="middle">the river's own CO₂ does the dissolving — none added</text>
+</svg>`},
+
+    {fam:"silicate", name:"Silicate + ambient CO₂", maturity:"Operating",
+     essence:"Spread crushed volcanic rock and let nature weather it.",
+     challenges:["<strong>Toxic metals:</strong> olivine slowly releases nickel and chromium, which caps how much you can safely add and demands continuous environmental monitoring.","<strong>Slow and hard to measure:</strong> weathering takes weeks to months in open water, so proving exactly how much CO₂ was removed — as credits require — is genuinely difficult.","<strong>Grinding energy:</strong> finer grinding speeds the reaction but costs energy and money, eating into the net carbon benefit."],
+     method:"Here you change the rock. Instead of limestone, which needs acid to dissolve, you use a silicate rock such as olivine or basalt, which weathers using CO₂ straight from the air and water — no acid and no fed CO₂ required. The challenge flips from supplying CO₂ to coping with slowness and side-effects: silicate weathers on its own but slowly, and the rock carries traces of toxic metals.",
+     example:"Vesta spreads olivine sand on shorelines, including a project at Duck, North Carolina.",
+     detail:"The rock is ground to sand and spread where moving water keeps grinding it and exposing fresh surfaces — usually a beach or shallow seabed, or a controlled pool. Wave action does the milling for free, and the weathering reaction draws CO₂ from the air over weeks to months. The trade-offs are real: the finer you grind it the faster it works, but the more energy the grinding costs; and olivine slowly releases nickel and chromium, which caps how much you can safely add and makes ongoing environmental monitoring essential.",
+     steps:[["Crush silicate rock","Grind olivine or basalt into sand."],
+            ["Spread in sea or pool","On a shoreline, or in a controlled pool."],
+            ["Nature weathers it","Air and seawater dissolve it over months."],
+            ["Alkalinity released","Ocean pulls CO₂ from the air."]],
+     sci:"Unlike limestone, this rock weathers all by itself using CO₂ already in the air and water — no feeding needed, and the scale is essentially unlimited. The catch: it's slow, hard to measure in open water, and carries traces of toxic metals (nickel, chromium) that cap how much you can use.",
+     ex:"Real example: Vesta (~$35/tonne claim)",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Crushed silicate sand on a seabed weathering slowly using CO2 from the air and water.">
+<text class="il-lbl2" x="60" y="30" text-anchor="middle">CO₂ from air</text>
+<line x1="120" y1="22" x2="120" y2="56" class="il-faint" marker-end="url(#ar)"/>
+<line x1="150" y1="22" x2="150" y2="56" class="il-faint" marker-end="url(#ar)"/>
+<path class="il-sea" d="M16 56 Q50 50 84 56 T152 56 T220 56 T288 56 T356 56 L364 56 L364 150 L16 150 Z"/>
+<path class="il-faint" d="M16 56 Q50 50 84 56 T152 56 T220 56 T288 56 T356 56"/>
+<path class="il-faint" d="M40 74 Q56 68 72 74" /><path class="il-faint" d="M210 70 Q226 64 242 70"/>
+<g fill="var(--ca)">
+<circle cx="40" cy="134" r="3"/><circle cx="60" cy="140" r="3"/><circle cx="82" cy="132" r="3"/><circle cx="104" cy="142" r="3"/><circle cx="128" cy="134" r="3"/><circle cx="152" cy="142" r="3"/><circle cx="176" cy="134" r="3"/><circle cx="200" cy="141" r="3"/><circle cx="224" cy="133" r="3"/><circle cx="250" cy="142" r="3"/><circle cx="276" cy="134" r="3"/><circle cx="302" cy="141" r="3"/><circle cx="328" cy="134" r="3"/><circle cx="350" cy="141" r="3"/>
+</g>
+<text class="il-lbl2" x="284" y="118" text-anchor="middle">crushed rock</text>
+<text class="il-lbl2" x="190" y="170" text-anchor="middle">natural CO₂ slowly weathers the rock — no feeding, but slow</text>
+</svg>`},
+
+    {fam:"oxide", name:"Fast-dissolving alkaline minerals", maturity:"Operating — verified credits",
+     essence:"Use minerals that are already alkaline and dissolve instantly.",
+     challenges:["<strong>Feedstock CO₂ debt:</strong> if the lime is made by baking limestone, that releases CO₂ which must be captured — otherwise the carbon gain is cancelled out.","<strong>Securing clean feedstock:</strong> low-carbon sources such as alkaline wastes (kiln dust, steel slag) are limited in supply and variable in quality.","<strong>Local pH spikes:</strong> dosing concentrated alkalinity near an outfall can push local pH too high unless it is carefully diluted and monitored."],
+     method:"This route sidesteps the dissolving problem altogether. Instead of a rock that has to be broken down, you start with a material that is already alkaline — lime, magnesium hydroxide, or alkaline industrial wastes — and simply add it to seawater, where it dissolves at once. The challenge moves upstream, to how that alkaline material was made in the first place.",
+     example:"Planetary Technologies earned the first verified OAE credits using magnesium hydroxide; Limenet in Sicily makes lime and pairs it with biogas CO₂.",
+     detail:"The alkaline material is fully dissolved first and only then released, usually through an existing outfall such as a power-station or wastewater discharge pipe, so it enters the sea already in solution — dissolving before dosing removes the single biggest uncertainty in open-water work. The catch is the source: making lime by baking limestone in a kiln releases CO₂, which has to be captured or the carbon benefit is cancelled out. That is why alkaline wastes such as lime kiln dust and steel slag, whose CO₂ was already emitted to make something else, are especially attractive feedstocks.",
+     steps:[["Get an alkaline material","Lime, magnesium hydroxide, or kiln-dust waste."],
+            ["Dissolve it fully first","Mix into water before dosing."],
+            ["Dose into seawater","Often through an existing outfall."],
+            ["Alkalinity, instantly","Ocean pulls CO₂ from the air."]],
+     sci:"These materials are already alkaline, so you skip the slow dissolving step entirely. The catch is upstream: if you bake limestone in a kiln to make lime, that releases CO₂ you must capture — or the carbon maths collapses. Waste materials that dodge the kiln are the attractive ones.",
+     ex:"Real examples: Planetary, Limenet",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Already-alkaline lime is dissolved first, then dosed into the sea where it disperses instantly.">
+<path class="il-fill" d="M34 40 h44 l-6 30 h-32 z"/><path class="il-struct" d="M34 40 h44 l-6 30 h-32 z"/>
+<text class="il-lbl2" x="56" y="34" text-anchor="middle">lime</text>
+<line x1="56" y1="72" x2="56" y2="86" class="il-struct" marker-end="url(#ar)"/>
+<rect class="il-fill" x="30" y="88" width="80" height="50" rx="8"/><rect class="il-struct" x="30" y="88" width="80" height="50" rx="8"/>
+<rect class="il-water" x="34" y="104" width="72" height="30" rx="3"/>
+<path class="il-faint" d="M48 118 q10 -10 22 0 t22 0"/>
+<text class="il-lbl2" x="70" y="154" text-anchor="middle">dissolve first</text>
+<line x1="110" y1="112" x2="150" y2="112" class="il-struct" marker-end="url(#ar)"/>
+<rect class="il-sea" x="156" y="92" width="208" height="56" rx="3"/>
+<path class="il-faint" d="M156 92 Q190 87 224 92 T292 92 T360 92"/>
+<g fill="var(--ca)">
+<circle cx="176" cy="112" r="2.4"/><circle cx="196" cy="106" r="2.4"/><circle cx="200" cy="124" r="2.4"/><circle cx="222" cy="116" r="2.4"/><circle cx="244" cy="108" r="2.4"/><circle cx="248" cy="128" r="2.4"/><circle cx="272" cy="118" r="2.4"/><circle cx="298" cy="110" r="2.4"/><circle cx="304" cy="128" r="2.4"/><circle cx="330" cy="120" r="2.4"/>
+</g>
+<text class="il-lbl2" x="260" y="170" text-anchor="middle">dosed into the sea → dissolves instantly</text>
+</svg>`},
+
+    {fam:"biogenic", name:"Microbial alkalinity", maturity:"Experimental — no verified credits",
+     essence:"Let bacteria make alkalinity from rotting waste — no rock, no fed CO₂.",
+     challenges:["<strong>Durability:</strong> the alkalinity can quietly reverse unless a sulfide by-product is permanently locked away as a mineral — the central unsolved problem.","<strong>Measurement:</strong> it is very hard to verify how much alkalinity was made and kept down in the sediment, which is why no certified credits exist yet.","<strong>Unproven at scale:</strong> still research-stage, with no commercial operator and no track record to point to."],
+     method:"This method makes alkalinity with biology instead of chemistry. Certain bacteria, as they digest organic matter in oxygen-free conditions, produce bicarbonate — alkalinity — directly, with no rock and no added CO₂ at all. The challenge is durability: making the alkalinity turns out to be the easy part, and keeping it from quietly reversing is the hard part.",
+     example:"Still at the research stage — no company is selling verified credits from this route yet.",
+     detail:"The process runs in oxygen-free, sulfate-rich sediment or in engineered beds fed with organic waste, where bacteria carrying out sulfate reduction or denitrification generate alkalinity as a by-product. The unsolved problem is that the same reactions also create a sulfide by-product, and unless that sulfide is permanently buried as a mineral such as pyrite, it can re-oxidise and undo the alkalinity gain. Because the chemistry is so hard to measure and verify down in the mud, there are no certified credits yet — this is genuine frontier territory.",
+     steps:[["Oxygen-free mud + waste","Sulfate-rich sediment with organic matter."],
+            ["Bacteria feed on it","Special microbes digest the waste."],
+            ["Bicarbonate is made","Alkalinity created directly, no CO₂ needed."],
+            ["Must stay locked","A sulfur by-product has to bury as mineral."]],
+     sci:"Certain bacteria in oxygen-free mud make alkalinity as a by-product of eating rotting matter — no rock and no fed CO₂ at all. It's still experimental: the alkalinity only sticks if a sulfur by-product safely locks away as mineral, otherwise it reverses.",
+     ex:"Status: research stage — no commercial player yet",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Bacteria in oxygen-free mud make alkalinity from organic waste, which rises into the water above.">
+<rect class="il-water" x="16" y="34" width="348" height="68" rx="3"/>
+<path class="il-faint" d="M16 34 Q50 29 84 34 T152 34 T220 34 T288 34 T356 34"/>
+<rect class="il-mud" x="16" y="104" width="348" height="52" rx="3"/>
+<text class="il-lbl2" x="120" y="148" text-anchor="middle" fill="#EAF3F7" fill-opacity=".85">oxygen-free mud</text>
+<g class="il-grn"><circle cx="70" cy="122" r="3"/><circle cx="150" cy="134" r="3"/><circle cx="232" cy="120" r="3"/><circle cx="300" cy="136" r="3"/><circle cx="196" cy="146" r="3"/></g>
+<g fill="#C7B48F"><circle cx="96" cy="140" r="2"/><circle cx="176" cy="120" r="2"/><circle cx="258" cy="140" r="2"/><circle cx="324" cy="120" r="2"/></g>
+<g stroke="var(--ca)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 96 l5 -7 l5 7"/><path d="M210 92 l5 -7 l5 7"/><path d="M286 96 l5 -7 l5 7"/></g>
+<text class="il-lbl" x="248" y="80" text-anchor="middle" fill="var(--ca)">alkalinity rises</text>
+<rect class="il-faint" x="288" y="42" width="74" height="16" rx="8"/><text class="il-lbl2" x="325" y="53" text-anchor="middle">no added CO₂</text>
+<text class="il-lbl2" x="190" y="172" text-anchor="middle">bacteria make alkalinity from waste — no rock, no fed CO₂</text>
+</svg>`},
+
+    {fam:"electro", name:"Electrochemical", maturity:"Operating (lower priority)",
+     essence:"Split seawater with electricity into a base and an acid.",
+     challenges:["<strong>The leftover acid:</strong> every batch of base comes with an equal amount of strong acid that has to be sold, neutralised or safely disposed of.","<strong>Power demand:</strong> it is energy-intensive, so it needs cheap, clean electricity to be both economic and genuinely low-carbon.","<strong>Co-product dependence:</strong> the economics often lean on selling by-products such as hydrogen, which adds exposure to those markets."],
+     method:"This route uses electricity rather than rock or biology. Running a current through seawater splits it into an alkaline stream and an acid stream; you return the alkaline part to the ocean to raise its alkalinity. The challenge is symmetry — you unavoidably create an equal amount of acid that you then have to do something with.",
+     example:"Ebb Carbon and Equatic run pilot systems; Equatic also sells the green hydrogen it co-produces.",
+     detail:"Seawater passes through an electrochemical cell fitted with ion-selective membranes (bipolar membrane electrodialysis) or electrolysis electrodes. The current separates the dissolved salts into a base and an acid, and the base is sent to sea. It is power-hungry, and the leftover acid is a liability unless it can be sold or put to use — so several operators bolt on co-products to make the numbers work, Equatic for instance producing saleable hydrogen alongside the alkalinity. Cheap, clean electricity is therefore decisive for the economics.",
+     steps:[["Seawater into a cell","An electric cell fitted with membranes."],
+            ["Electricity splits it","Into an alkaline base and a strong acid."],
+            ["Return base to sea","Raises alkalinity, locks CO₂."],
+            ["Deal with the acid","The leftover acid is the hard part."]],
+     sci:"Brute-force chemistry: electricity makes alkali directly, no rock involved. The problem is symmetry — every bit of base comes with an equal bit of strong acid you must use or neutralise. It's power-hungry, so some players sell hydrogen on the side to make the sums work.",
+     ex:"Real examples: Ebb Carbon, Equatic",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="An electric cell splits seawater into an alkaline base returned to the sea and a leftover acid stream.">
+<g stroke="var(--ca)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 30 l8 0 l-5 8 l9 0 l-7 9"/></g>
+<text class="il-lbl2" x="200" y="34" text-anchor="start">electricity</text>
+<rect class="il-fill" x="120" y="48" width="140" height="98" rx="10"/><rect class="il-struct" x="120" y="48" width="140" height="98" rx="10"/>
+<line class="il-faint" x1="190" y1="54" x2="190" y2="140" stroke-dasharray="3 4"/>
+<rect x="150" y="64" width="5" height="70" rx="2" fill="currentColor" fill-opacity=".45"/><text class="il-lbl" x="142" y="62" text-anchor="middle">−</text>
+<rect x="225" y="64" width="5" height="70" rx="2" fill="currentColor" fill-opacity=".45"/><text class="il-lbl" x="234" y="62" text-anchor="middle">+</text>
+<line x1="190" y1="166" x2="190" y2="148" class="il-struct" marker-end="url(#ar)"/><text class="il-lbl2" x="190" y="178" text-anchor="middle">seawater in</text>
+<path d="M150 48 V34 H92" class="il-struct" fill="none" marker-end="url(#ar)" stroke="var(--ca)"/>
+<text class="il-lbl" x="88" y="30" text-anchor="end" fill="var(--ca)">base → sea</text>
+<path d="M230 48 V34 H300" class="il-struct" fill="none" marker-end="url(#ar)" stroke="#D98C4A"/>
+<text class="il-lbl" x="304" y="30" text-anchor="start" fill="#D98C4A">acid (leftover)</text>
+<text class="il-lbl2" x="190" y="124" text-anchor="middle">splits seawater in two</text>
+</svg>`},
+
+    {fam:"removal", name:"Direct Ocean Capture (DOC)", maturity:"Operating (lower priority)",
+     essence:"Strip CO₂ out of seawater instead of adding alkalinity.",
+     challenges:["<strong>Storing the CO₂:</strong> you capture a concentrated stream of CO₂ gas that then has to be transported and permanently stored or sold — exactly the cost the alkalinity methods avoid.","<strong>Energy and equipment:</strong> acidifying and de-gassing seawater at scale takes significant power and plant.","<strong>Throughput:</strong> enormous volumes of seawater must be processed to capture a meaningful amount of CO₂."],
+     method:"This is the odd one out — it doesn't add alkalinity, it removes CO₂. You make seawater acidic so the CO₂ dissolved in it comes back out as a gas you can capture, then return the emptied water to soak up more from the air. The challenge is the opposite of the other methods: you end up holding a concentrated stream of CO₂ gas that has to be stored or sold.",
+     example:"Captura makes the acid electrochemically; Banyu Carbon makes it using sunlight.",
+     detail:"Seawater is acidified — usually electrochemically, or with an acid generated by sunlight — which drives the dissolved CO₂ out as a pure gas, much like the fizz escaping a shaken bottle. That gas is captured for permanent storage or sale, and the de-gassed, now-hungry water is returned to the sea, where it pulls fresh CO₂ from the atmosphere to rebalance. It trades one problem for another: it avoids changing seawater chemistry across the open ocean, but it inherits the cost and logistics of transporting and storing concentrated CO₂.",
+     steps:[["Acidify seawater","Using electricity or sunlight-made acid."],
+            ["CO₂ fizzes out","Like opening a bottle of fizzy drink."],
+            ["Capture the gas","Then store it or sell it."],
+            ["Hungry water returns","It reabsorbs CO₂ from the air."]],
+     sci:"The odd one out — it removes CO₂ rather than adding alkalinity. Acid makes the dissolved CO₂ bubble out as a pure gas you can catch; the emptied water then drinks more CO₂ from the air. You get a sellable product, but now you have a gas to store.",
+     ex:"Real examples: Captura, Banyu Carbon",
+     illo:`<svg viewBox="0 0 380 180" role="img" aria-label="Acid makes dissolved CO2 fizz out of seawater into a capture hood; the de-gassed water returns to the sea.">
+<polygon class="il-struct" points="172,52 248,52 232,30 188,30"/>
+<path d="M232 41 H320" class="il-struct" fill="none"/><line x1="316" y1="41" x2="338" y2="41" stroke="var(--ca)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="il-lbl" x="338" y="33" text-anchor="end" fill="var(--ca)">captured CO₂</text><text class="il-lbl2" x="338" y="55" text-anchor="end">stored or sold</text>
+<rect class="il-fill" x="150" y="52" width="120" height="96" rx="11"/><rect class="il-struct" x="150" y="52" width="120" height="96" rx="11"/>
+<rect class="il-sea" x="153" y="92" width="114" height="56" rx="3"/>
+<circle class="il-spec" cx="168" cy="124" r="2.6"/><circle class="il-spec" cx="180" cy="138" r="2.6"/><circle class="il-spec" cx="164" cy="138" r="2.6"/>
+<circle class="il-bub" cx="196" cy="130" r="4"/><circle class="il-bub" cx="218" cy="120" r="5"/><circle class="il-bub" cx="236" cy="132" r="3.5"/><circle class="il-bub" cx="210" cy="104" r="3.5"/><circle class="il-bub" cx="230" cy="92" r="3"/>
+<line x1="96" y1="74" x2="148" y2="74" stroke="#D98C4A" stroke-width="1.6" marker-end="url(#ar)"/><text class="il-lbl" x="92" y="70" text-anchor="end" fill="#D98C4A">acid</text>
+<line x1="96" y1="128" x2="148" y2="128" class="il-struct" marker-end="url(#ar)"/><text class="il-lbl2" x="92" y="124" text-anchor="end">seawater in</text>
+<line x1="270" y1="128" x2="316" y2="128" class="il-struct" marker-end="url(#ar)"/><text class="il-lbl2" x="320" y="125" text-anchor="start">out</text>
+<text class="il-lbl2" x="190" y="172" text-anchor="middle">acid fizzes the CO₂ out → de-gassed water drinks more</text>
+</svg>`}
+  ];
+
+  function fcol(f){var x=FAM[f]; return {c:x.c, bg:DARK?x.dbg:x.bg, tx:DARK?x.dtx:x.tx};}
+
+  // legend
+  var seen={}, leg=document.getElementById("legend");
+  M.forEach(function(m){ if(seen[m.fam])return; seen[m.fam]=1; var x=FAM[m.fam];
+    var s=document.createElement("span"); s.innerHTML='<i style="background:'+x.c+'"></i>'+x.label; leg.appendChild(s);});
+
+  var cur=0, chips=document.getElementById("chips"), panel=document.getElementById("panel");
+
+  function panelHTML(m, idx){
+    var col=fcol(m.fam);
+    var steps="";
+    m.steps.forEach(function(s,i){
+      steps+='<div class="step"><div class="s-badge">'+(i+1)+'</div><p class="s-title">'+s[0]+'</p><p class="s-desc">'+s[1]+'</p></div>';
+      if(i<m.steps.length-1) steps+='<div class="s-arrow" aria-hidden="true">›</div>';
+    });
+    var navHTML = idx===undefined
+      ? '<div class="nav"><button id="prevBtn">‹ Prev</button><button id="nextBtn">Next ›</button></div>'
+      : '';
+    var chal="";
+    (m.challenges||[]).forEach(function(c){ chal+='<li>'+c+'</li>'; });
+    return '<div class="panel-rail" style="background:'+col.c+'"></div>'+
+      '<div class="panel-body" style="--ca:'+col.c+';--cabg:'+col.bg+';--catx:'+col.tx+'">'+
+        '<span class="m-num">Method '+((idx===undefined?cur:idx)+1).toString().padStart(2,"0")+'</span>'+
+        '<h2 class="m-name">'+m.name+'</h2>'+
+        '<div class="pills"><span class="pill">'+FAM[m.fam].label+'</span><span class="pill mat">'+m.maturity+'</span></div>'+
+        '<p class="lead-method">'+m.method+'</p>'+
+        '<div class="ex-box"><span class="ex-tag">Example</span><span>'+m.example+'</span></div>'+
+        '<figure class="illo-fig">'+m.illo+'</figure>'+
+        '<p class="eyebrow-min">How it\'s done</p>'+
+        '<p class="detail">'+m.detail+'</p>'+
+        '<div class="steps">'+steps+'</div>'+
+        '<div class="sci"><p class="sci-label">The science, simply</p><p class="sci-text">'+m.sci+'</p></div>'+
+        '<p class="eyebrow-min">Main challenges</p>'+
+        '<ul class="challenges">'+chal+'</ul>'+
+        '<div class="foot-row" style="justify-content:flex-end">'+navHTML+'</div>'+
+      '</div>';
+  }
+
+  M.forEach(function(m,i){
+    var x=FAM[m.fam];
+    var b=document.createElement("button");
+    b.className="chip"; b.setAttribute("role","tab"); b.setAttribute("aria-label",(i+1)+". "+m.name);
+    b.style.setProperty("--ca",x.c);
+    b.innerHTML='<span class="cdot" style="background:'+x.c+'"></span>'+(i+1);
+    b.onclick=function(){cur=i; render();};
+    chips.appendChild(b);
+  });
+
+  function render(){
+    var m=M[cur];
+    Array.prototype.forEach.call(chips.children,function(ch,i){
+      ch.classList.toggle("active", i===cur);
+      ch.setAttribute("aria-selected", i===cur?"true":"false");
+    });
+    panel.innerHTML=panelHTML(m);
+    document.getElementById("prevBtn").onclick=function(){cur=(cur-1+M.length)%M.length; render(); panel.scrollIntoView({block:"nearest",behavior:"smooth"});};
+    document.getElementById("nextBtn").onclick=function(){cur=(cur+1)%M.length; render(); panel.scrollIntoView({block:"nearest",behavior:"smooth"});};
+  }
+
+  // all-on-one-page view
+  var allBuilt=false, allView=document.getElementById("allView");
+  function buildAll(){
+    if(allBuilt) return; allBuilt=true;
+    M.forEach(function(m,i){
+      var d=document.createElement("div"); d.className="panel"; d.innerHTML=panelHTML(m,i); allView.appendChild(d);
+    });
+  }
+  var single=document.getElementById("singleView"), back=document.getElementById("toolbarBack");
+  document.getElementById("toggleAll").onclick=function(){
+    buildAll(); single.style.display="none"; allView.style.display="block"; back.style.display="flex";
+    allView.scrollIntoView({block:"start",behavior:"smooth"});
+  };
+  document.getElementById("toggleBack").onclick=function(){
+    allView.style.display="none"; back.style.display="none"; single.style.display="block";
+    single.scrollIntoView({block:"start",behavior:"smooth"});
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
